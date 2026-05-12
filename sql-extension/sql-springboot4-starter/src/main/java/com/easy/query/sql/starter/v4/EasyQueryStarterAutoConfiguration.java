@@ -26,9 +26,7 @@ import com.easy.query.sql.starter.config.EasyQueryProperties;
 import com.easy.query.sql.starter.logging.Slf4jImpl;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
@@ -52,7 +50,6 @@ import java.util.Map;
         value = {"enable"},
         matchIfMissing = true
 )
-@ConditionalOnClass(name = "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration")
 public class EasyQueryStarterAutoConfiguration {
 
     public EasyQueryStarterAutoConfiguration(EasyQueryProperties easyQueryProperties) {
